@@ -13,4 +13,4 @@ The repository contains a Rust scaffold and the roadmap. The SDK, host profiles,
 ./scripts/run docs
 ```
 
-The second command requires mdBook. Open `docs/book/book/index.html` to read the built book.
+The second command requires mdBook. Open `docs/book/book/index.html` to read the built book. GitHub Actions checks that the book builds on pushes and pull requests.

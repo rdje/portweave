@@ -6,8 +6,8 @@
 
 ## Current state (OVERWRITE this block each update — do not append)
 
-- next_action: Repair the initial GitHub Actions failures and verify artifact-free outgoing history.
-- active_work_unit: `SETUP` → `SETUP.3`
-- latest_commit: `PORTWEAVE-SETUP-0002` (latest governed: `PORTWEAVE-BOOTSTRAP-0001`)
+- next_action: Run the WP-00 fit and reachability probe against one available MCP host.
+- active_work_unit: `CORE` → `CORE.1`
+- latest_commit: `PORTWEAVE-SETUP-0003`
 - in_flight_uncommitted: none.
 - blockers: none.

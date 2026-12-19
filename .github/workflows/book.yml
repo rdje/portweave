@@ -1,0 +1,26 @@
+name: book
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install pinned mdBook
+        run: |
+          mkdir -p generated/tools
+          archive=generated/tools/mdbook-v0.5.2-x86_64-unknown-linux-gnu.tar.gz
+          curl --fail --silent --show-error --location \
+            --output "$archive" "https://github.com/rust-lang/mdBook/releases/download/v0.5.2/${archive##*/}"
+          printf '%s  %s\n' 084e4342ba564db270108763e404a7d1f309d932651a22484e93c0dc1a071f6d "$archive" |
+            sha256sum --check
+          tar -xzf "$archive" -C generated/tools mdbook
+          printf '%s\n' "$GITHUB_WORKSPACE/generated/tools" >> "$GITHUB_PATH"
+      - name: Build the book
+        run: scripts/run docs

@@ -6,6 +6,8 @@
 
 `PORTWEAVE-SETUP-0002` (leaf `SETUP.2`). Adopted claim verification and recorded initial artifact cleanup and documentation routing.
 
+`PORTWEAVE-SETUP-0003` (leaf `SETUP.3`). Added a PORTWEAVE mdBook build check and verified the rebuilt bootstrap and setup commit history.
+
 ## 0.1.0 — 2026-12-19 — bootstrapped from bedrock
 
 `PORTWEAVE-BOOTSTRAP-0001` (leaf `BOOTSTRAP.1`). Project `portweave` created from the bedrock discipline-spine

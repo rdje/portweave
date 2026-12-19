@@ -52,7 +52,7 @@ may own several commits; a `done` leaf owns none — a follow-up is a child leaf
 | Tree | Status | Frontier (next leaf) | Owner |
 | --- | --- | --- | --- |
 | [`BOOTSTRAP`](tasks/BOOTSTRAP.md) | `done` | `.1` — bootstrapped from bedrock | repo-local |
-| [`SETUP`](tasks/SETUP.md) | `active` | `.3` — first publication and GitHub Actions verification | implementation session |
+| [`SETUP`](tasks/SETUP.md) | `blocked` | `.4` — conditionally coordinate pre-existing published artifact history | implementation session |
 | [`CORE`](tasks/CORE.md) | `pending` | `.1` — WP-00 fit and reachability probe | implementation session |
 | [`INTERACTION`](tasks/INTERACTION.md) | `pending` | `.1` — portable view contract; `.6` — canonical jobs after WP-01 | implementation session |
 | [`EVENTS`](tasks/EVENTS.md) | `pending` | `.1` — event envelope and in-memory store after WP-01 | implementation session |

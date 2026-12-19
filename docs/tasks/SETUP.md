@@ -3,7 +3,7 @@
 ## Metadata
 
 - Tree ID: `SETUP`
-- Status: `active`
+- Status: `blocked`
 - Roadmap lane: proposed v1.2 baseline and development prerequisites
 - Owner: PORTWEAVE implementation session
 
@@ -33,14 +33,26 @@
   - [x] **NO REGRESSION** — `git ls-files -ci --exclude-from=.gitignore → no matches (rc=0)`. Each removed path passed `git check-ignore` before deletion.
 
 - ID: `SETUP.3`
-  Status: `active`
-  Goal: Fix the initial GitHub Actions failures, rebuild unpublished commits without generated blobs, and qualify the outgoing history and CI. Coordinate any changes to already-published history explicitly.
+  Status: `done`
+  Goal: Fix the initial GitHub Actions failures and verify artifact-free outgoing commits and local CI. Observe GitHub Actions on the repaired push.
+
+  ### Acceptance Checklist
+
+  - [x] **ROOT CAUSE (WHY + WHERE)** — both runs were for template commit `79251a4`. The doctrine check refused `MAINTAINING.md → present (rc=0)`. The book build succeeded and its legacy Pages deployment returned `404 Not Found`. [Doctrine run](https://github.com/rdje/portweave/actions/runs/50537417138) · [Book run](https://github.com/rdje/portweave/actions/runs/50537417155)
+  - [x] **ADDRESSED (verified)** — rebuilt the unpublished bootstrap and replayed the two setup commits as individual slices. The bootstrap check reported `git ls-files -- Cargo.lock KNOWLEDGE_MAP.md → no paths (rc=0)`. The PORTWEAVE book workflow invokes `scripts/run docs → HTML book written (rc=0)` as its sole product check.
+  - [x] **NO REGRESSION** — `Local CI checks passed (rc=0)`, including Rust and mdBook builds, shell syntax and ShellCheck, five doctrine self-tests and both probe drivers. The outgoing commit range is checked before pushing. The corresponding hosted runs remain authoritative for GitHub execution.
+
+  The original bootstrap contained a unique generated map. Its old Git object is excluded from the outgoing range. The published template commit remains the parent of the repaired bootstrap.
+
+- ID: `SETUP.4`
+  Status: `blocked`
+  Goal: Coordinate removal of any artifacts in already-published template history if the maintainer authorizes a rewrite. `git ls-tree origin/main -- Cargo.lock KNOWLEDGE_MAP.md` before first publication listed both files in the original template commit. Forward verification and product work can proceed from the clean snapshots.
 
 ## Current Frontier
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SETUP.3` | `active` | Repair and verify the first publication. |
+| On authorisation | `SETUP.4` | `blocked` | The template history is published and a rewrite requires explicit coordination. |
 
 ## Commit Log
 
@@ -48,3 +60,4 @@
 | --- | --- | --- |
 | `SETUP.1` | `PORTWEAVE-SETUP-0001 (leaf SETUP.1): adopt the roadmap and keep generated output local` | 25 work packages, current docs and artifact enforcement. |
 | `SETUP.2` | `PORTWEAVE-SETUP-0002 (leaf SETUP.2): adopt claim verification and record artifact cleanup` | Local policy adoption and first cleanup. |
+| `SETUP.3` | `PORTWEAVE-SETUP-0003 (leaf SETUP.3): repair first-push CI and verify clean publication history` | Build-only mdBook workflow and artifact-free outgoing history. |

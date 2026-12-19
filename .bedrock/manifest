@@ -26,7 +26,7 @@
 .githooks/commit-msg                                                spine       0.1.0
 .githooks/pre-commit                                                spine       0.1.0
 .github/workflows/doctrines.yml                                     spine       0.1.0
-.github/workflows/book.yml                                          maintainer  1.1.0
+.github/workflows/book.yml                                          project     1.1.0
 .gitignore                                                          seed        0.1.0
 AGENTS.md                                                           spine       0.1.0
 CHANGELOG.md                                                        project     0.1.0
