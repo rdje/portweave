@@ -28,6 +28,8 @@ human is working. Follow it exactly.
   made. Track every activity, task, slice, and lane so the project survives a lost session.
 - **Record durable facts/decisions** as one-file-per-record notes under `docs/decisions/`
   (index there). Convert relative dates to absolute.
+- **Verify published claims** by re-deriving, falsifying, and preserving the replay recipe.
+  Follow [the claim verification policy](docs/CLAIM_VERIFICATION.md).
 - **Commit per `COMMIT.md`** after each completed leaf, with the work-unit id in the
   subject. A code change must pass the `TOOLBOX.md` / `DOCTRINE_ENFORCEMENT.md` acceptance
   checklist (root cause + addressed + no regression) in its task leaf.

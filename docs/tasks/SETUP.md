@@ -23,22 +23,28 @@
   - [x] **LOCKSTEP** — aligned the README, mdBook, live status, task index, changelog, developer notes, and resume pointer.
 
 - ID: `SETUP.2`
-  Status: `pending`
+  Status: `done`
   Goal: Adopt the requested claim verification policy, check the adopted README and live document size policies against their reference sources, and complete the initial safe artifact cleanup census.
 
+  ### Acceptance Checklist
+
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `git status --ignored --short → target/ ignored (rc=0)`. Cargo incremental files were present under `target/debug/incremental`, and the repository had no cleanup record.
+  - [x] **ADDRESSED (verified)** — `removed 9 ignored Cargo incremental artifacts (rc=0)`. The project owns the claim policy, README routing rules, and documentation containment decision. The roadmap remains a scoped read. The narrow policy controls cover present usage.
+  - [x] **NO REGRESSION** — `git ls-files -ci --exclude-from=.gitignore → no matches (rc=0)`. Each removed path passed `git check-ignore` before deletion.
+
 - ID: `SETUP.3`
-  Status: `pending`
-  Goal: Before publication, inspect outgoing history for generated blobs and reconcile the unpublished bootstrap. Coordinate any changes to already-published history explicitly.
+  Status: `active`
+  Goal: Fix the initial GitHub Actions failures, rebuild unpublished commits without generated blobs, and qualify the outgoing history and CI. Coordinate any changes to already-published history explicitly.
 
 ## Current Frontier
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SETUP.2` | `pending` | Adopt the requested policy sources and record initial cleanup. |
-| Before publication | `SETUP.3` | `pending` | Inspect outgoing Git objects before any push. |
+| 1 | `SETUP.3` | `active` | Repair and verify the first publication. |
 
 ## Commit Log
 
 | Leaf | Commit subject or reference | Notes |
 | --- | --- | --- |
 | `SETUP.1` | `PORTWEAVE-SETUP-0001 (leaf SETUP.1): adopt the roadmap and keep generated output local` | 25 work packages, current docs and artifact enforcement. |
+| `SETUP.2` | `PORTWEAVE-SETUP-0002 (leaf SETUP.2): adopt claim verification and record artifact cleanup` | Local policy adoption and first cleanup. |

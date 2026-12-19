@@ -6,4 +6,4 @@ record must be listed below (the MEMORY-ARCH doctrine check enforces it). New re
 
 | Record | Type | One-line hook |
 | --- | --- | --- |
-| _none yet_ | | |
+| [Keep the session resume pointer bounded](decision_context_continuity.md) | Decision | Owns documentation routing and the handoff contract. |

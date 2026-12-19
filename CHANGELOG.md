@@ -4,6 +4,8 @@
 
 `PORTWEAVE-SETUP-0001` (leaf `SETUP.1`). Registered v1.2 work packages, documented the first product milestone, and switched generated artifacts to local regeneration with a Git gate.
 
+`PORTWEAVE-SETUP-0002` (leaf `SETUP.2`). Adopted claim verification and recorded initial artifact cleanup and documentation routing.
+
 ## 0.1.0 — 2026-12-19 — bootstrapped from bedrock
 
 `PORTWEAVE-BOOTSTRAP-0001` (leaf `BOOTSTRAP.1`). Project `portweave` created from the bedrock discipline-spine

@@ -1,5 +1,8 @@
 # README Stability Policy
 
+PORTWEAVE owns this policy. The line and byte ceilings live in `.doctrine/config`. The hook
+and CI evaluate the resulting README through `README-STABILITY`.
+
 This project-neutral policy keeps a repository README useful as a stable
 landing page instead of letting it grow into a changelog, roadmap, or
 documentation catalog.
@@ -37,6 +40,12 @@ Route changing detail elsewhere:
 Change the README only when its purpose, first-use path, top-level architecture,
 or canonical navigation changes. Ordinary feature work should update the
 canonical destination, not the README.
+
+Verify apparent duplication against its canonical source before moving or deleting content.
+The mdBook owns the user guide, the roadmap owns capability plans, task trees and decisions
+own the work record, and Git owns the audit history. Regenerate the Knowledge Map locally.
+Apply [the continuity decision](docs/decisions/decision_context_continuity.md) when a
+destination becomes expensive to read or maintain.
 
 ## Mechanical growth guard
 

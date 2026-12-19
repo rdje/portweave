@@ -6,8 +6,8 @@
 
 ## Current state (OVERWRITE this block each update — do not append)
 
-- next_action: Adopt the requested reference policies and record the initial artifact cleanup, then start the WP-00 probe.
-- active_work_unit: `SETUP` → `SETUP.2`
-- latest_commit: `PORTWEAVE-SETUP-0001` (latest governed: `PORTWEAVE-BOOTSTRAP-0001`)
+- next_action: Repair the initial GitHub Actions failures and verify artifact-free outgoing history.
+- active_work_unit: `SETUP` → `SETUP.3`
+- latest_commit: `PORTWEAVE-SETUP-0002` (latest governed: `PORTWEAVE-BOOTSTRAP-0001`)
 - in_flight_uncommitted: none.
 - blockers: none.
