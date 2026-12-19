@@ -9,15 +9,6 @@ tracking, a strict commit workflow, and mechanical doctrine enforcement. The spi
 enforced at the **git level** (hooks + CI), so it holds regardless of which agent or
 human is working. Follow it exactly.
 
-<!-- BEDROCK-MAINTAINER-NOTE:START (removed by scripts/bootstrap.sh de-template) -->
-> **Maintaining bedrock itself?** If a `MAINTAINING.md` exists at the repo root AND
-> `git remote get-url origin` names `bedrock`, this IS the bedrock discipline-spine template and
-> your job is to improve the template (not to start a project from it) — **read `MAINTAINING.md`
-> first**, then resume from `MEMORY.md` → `docs/tasks/BEDROCK-MAINTENANCE.md`.
-> If `MAINTAINING.md` exists but the remote is some other project, this copy was created from the
-> template and **never initialised**: stop, run `scripts/bootstrap.sh <project-name>`, and commit
-> what it stages. (An initialised project has `.bedrock/project` and no `MAINTAINING.md`.)
-<!-- BEDROCK-MAINTAINER-NOTE:END -->
 
 
 1. Read `README.md` — project objective, layout, standard commands.
@@ -47,6 +38,9 @@ human is working. Follow it exactly.
   `fmt`, `build`, `docs` — declared in `.doctrine/commands`); the spine names no build tool.
 - **Keep the roadmap, the code, and the docs (README + the declared docs surface) aligned** —
   locked together, no drift, for past, present, and future changes.
+- **Keep generated artifacts out of Git.** [The artifact policy](docs/ARTIFACT_POLICY.md)
+  defines tracked inputs, ignored destinations on the repository volume, the index gate,
+  and repair and publication requirements. Review the staged diff before committing.
 - **End every session with `scripts/handoff`** and make it print `handoff: OK` — before `/exit`,
   `/clear`, a pause or a handover. It refuses while a project-owned background job runs (a job
   that outlives its session rewrites tracked files under the next one, with its log gone; kill
@@ -69,7 +63,7 @@ The platform settings that turn a red CI run into a blocked merge are in
 ## First time in a fresh copy of the template
 
 Run `scripts/bootstrap.sh <project-name>` once. It de-templates the copy, sets the project
-name, installs the git hooks, generates the Knowledge Map, verifies the enforcer and seeds the
+   name, installs the git hooks, verifies the enforcer and seeds the
 one leaf (`docs/tasks/BOOTSTRAP.md`) that owns that first commit. It does **not** invent a
 task-tree from your roadmap: drop your real roadmap into `ROADMAP.md`, then create your first
 tree from `docs/tasks/TEMPLATE.md`. A later clone of an initialised project only needs

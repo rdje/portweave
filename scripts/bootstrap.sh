@@ -9,10 +9,10 @@
 #       the choices and a default accepted with Enter, then a summary and a confirmation. Flags answer
 #       questions in advance; --yes takes every default without asking; --ask asks even when piped.
 #       Then: validate, de-template, install the selected packs, record the identity, install the
-#       hooks, regenerate the Knowledge Map, seed the leaf that owns this step, STAGE everything, judge
+#       hooks, seed the leaf that owns this step, STAGE everything, judge
 #       the staged index with the enforcer, and print the first commit.
 #   scripts/bootstrap.sh --contributor     in an initialised project: install the hooks, nothing else
-#   scripts/bootstrap.sh --maintainer      in bedrock itself: hooks, map, enforcer; no de-templating
+#   scripts/bootstrap.sh --maintainer      in bedrock itself: hooks and enforcer; no de-templating
 #   scripts/bootstrap.sh                   in an initialised project = --contributor;
 #                                          in an uninitialised copy: usage, exit 2 (BK-18)
 #
@@ -325,7 +325,7 @@ commit will.
 
 - ID: \`BOOTSTRAP.1\`
   Status: \`done\`
-  Goal: de-template, install the selected packs (${packs_installed:-none}), record the identity, install the hooks, regenerate the Knowledge Map, judge the staged first commit.
+  Goal: de-template, install the selected packs (${packs_installed:-none}), record the identity, install the hooks, judge the staged first commit.
 
   ### Acceptance Checklist (enforced by \`TASK-ACCEPTANCE\`)
 
@@ -333,8 +333,8 @@ commit will.
     history and the starter's placeholder name: \`ls MAINTAINING.md\` → present before this run (\`rc=0\`),
     absent after (\`rc=2\`); the de-template step removed them; packs installed: ${packs_installed:-none}.${pack_lines}
   - [x] **ADDRESSED (verified)** — identity written: \`sed -n 's/^name = //p' .bedrock/project\` → \`$name\`
-    (\`rc=0\`); hooks installed: \`git config core.hooksPath\` → \`$hooks_path\` (\`rc=0\`); the Knowledge Map
-    regenerated; the enforcer over the STAGED index with this commit's subject: __GATE__
+    (\`rc=0\`); hooks installed: \`git config core.hooksPath\` → \`$hooks_path\` (\`rc=0\`).
+    Enforcer over the STAGED index with this commit's subject: __GATE__
   - [x] **NO REGRESSION** — the same enforcer is the pre-commit and commit-msg hook, so the first commit is
     judged again by \`scripts/check_doctrines.sh\` exactly as measured here (\`rc=0\` expected; \`scripts/gate\`
     re-runs it anytime); __STAGED__ path(s) staged, all written by this run.
@@ -353,13 +353,8 @@ commit will.
 LEAF
 echo "✓ docs/tasks/BOOTSTRAP.md seeded"
 
-# ── 5) the Knowledge Map, from the index: stage first, then generate ─────────────────────────
+# ── 5) stage the authored sources ────────────────────────────────────────────────────────────
 git add -A || die "git add failed"
-if [ -f knowledge-map/scripts/gen_knowledge_map.sh ]; then
-  bash knowledge-map/scripts/gen_knowledge_map.sh > KNOWLEDGE_MAP.md || die "the Knowledge Map generator failed"
-  git add KNOWLEDGE_MAP.md
-  echo "✓ KNOWLEDGE_MAP.md generated from the staged sources"
-fi
 
 # ── 6) judge the STAGED index with the first commit's subject — the real verdict ─────────────
 staged_n="$(git diff --cached --name-only | wc -l | tr -d ' ')"

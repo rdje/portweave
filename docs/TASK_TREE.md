@@ -51,9 +51,5 @@ may own several commits; a `done` leaf owns none — a follow-up is a child leaf
 
 | Tree | Status | Frontier (next leaf) | Owner |
 | --- | --- | --- | --- |
-| [`BEDROCK-MAINTENANCE`](tasks/BEDROCK-MAINTENANCE.md) | `active` | `.4` — the enhancement loop after 1.0.0 (evidence re-run in CI first) | repo-local |
-| [`REVIEW-2026-09`](tasks/REVIEW-2026-09.md) | `done` | closed at 1.0.0 — 85 arms, every review item | repo-local |
-
-> _Note: `BEDROCK-MAINTENANCE` is bedrock's own maintenance tree (see `MAINTAINING.md`). A
-> project generated from bedrock (via `scripts/bootstrap.sh`) starts with no trees — that
-> row is removed and you seed your own from `ROADMAP.md`._
+| [`BOOTSTRAP`](tasks/BOOTSTRAP.md) | `done` | `.1` — bootstrapped from bedrock; seed your first real tree from `ROADMAP.md` | repo-local |
+| [`SETUP`](tasks/SETUP.md) | `pending` | `.1` — adopt the PORTWEAVE roadmap | implementation session |

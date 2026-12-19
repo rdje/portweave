@@ -1,0 +1,8 @@
+# .bedrock/project — this project's identity, written by scripts/bootstrap.sh (do not edit by hand).
+name = portweave
+title = portweave
+prefix = PORTWEAVE
+visibility = public
+created = 2026-12-19
+source = bedrock-scaffold 1.1.2
+packs = rust,mdbook

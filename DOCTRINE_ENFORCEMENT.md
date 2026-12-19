@@ -38,7 +38,7 @@ contract, which the driver reports:
   loosen the gate that judges it; a change there takes effect from the next commit.
 - **An error is never a pass.** `2` fails the run. A registered check that is missing is a
   refusal; the project slot is run through `bash`, so a lost executable bit cannot drop it.
-- **Scratch outside the worktree.** `spine_tmp` is a temporary directory removed on exit.
+- **Same-volume scratch.** `spine_tmp` creates ignored scratch under `generated/tmp/` and removes it on exit.
 
 ## The enforcer registry
 
@@ -62,8 +62,7 @@ contract, which the driver reports:
 | `BOOK-COVERAGE` | the user guide (`docs/book/src/`) names every registered doctrine, every entry-point script, every `.doctrine/` seam, every pack and every migration, so none can land undocumented. Presence, not quality — but presence is what rots silently. Evaluated in bedrock itself only | `scripts/check_book_coverage.sh` |
 | `RESUME-POINTER` | `MEMORY.md` is **true** for the commit being made: `latest_commit` names it when the change is governed, `active_work_unit` names an existing tree, the frontier leaf exists and is open, `next_action` is set. This is what makes a project resumable by any agent, in any harness, after any session end (`decision_context_continuity`); `scripts/handoff` applies the same rules to `HEAD` at session end | `scripts/check_resume_pointer.sh` |
 | `TABLE-ARITY-RATCHET` | a changed `.md` may not RAISE the number of table rows whose cell count disagrees with their header — GFM silently DROPS extra cells and PADS missing ones, so the page looks fine and the reader loses the rightmost column (26 of 197 rows of a shipped contract upstream, every enforcer green). Per-file ratchet against the before-snapshot, by GFM's own rules (an unescaped pipe splits even inside a code span; escaped pipes never; outer pipes optional; header/delimiter mismatch is not a table); POSIX awk, a 13-arm `--self-test` | `scripts/check_table_arity.sh` |
-| `KNOWLEDGE-MAP` | the derived Knowledge Map is in sync (if the subsystem exists) | `knowledge-map/scripts/check_knowledge_map.sh` |
-| `PROJECT-SPECIFIC` | this project's own doctrines | `scripts/check_doctrines.project.sh` |
+| `PROJECT-SPECIFIC` | the index or commit contains no paths ignored by the parent or candidate root policy | `scripts/check_doctrines.project.sh` |
 
 **Project-specific doctrines go in `scripts/check_doctrines.project.sh`** (the pluggable
 slot) — never in the universal driver. That is where a project adds the equivalent of its

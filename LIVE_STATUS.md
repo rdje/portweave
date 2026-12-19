@@ -6,6 +6,6 @@ summarize the snapshot in every commit-workflow completion message.
 
 | Area | Status | Notes |
 | --- | --- | --- |
-| Discipline spine (`bedrock`) | Done | memory architecture · task-trees · commit workflow · doctrine enforcement per commit · continuity gate and hand-off · packs · guided setup; the 2026-09-30 review closed (`docs/tasks/REVIEW-2026-09.md`), 1.0.0 |
-| Roadmap seeded into task-trees | Not Started | drop your roadmap in `ROADMAP.md`, create your first tree from `docs/tasks/TEMPLATE.md` |
+| Discipline spine (from bedrock bedrock-scaffold 1.1.2) | Done | memory architecture · task-trees · commit workflow · doctrine enforcement |
+| Roadmap seeded into task-trees | Not Started | replace `ROADMAP.md`, then create your first tree from `docs/tasks/TEMPLATE.md` |
 | _(your first milestone)_ | Not Started | — |

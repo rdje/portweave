@@ -121,11 +121,6 @@ DOCTRINES=(
   "BOOK-COVERAGE|the user guide (docs/book) names every doctrine, entry point, .doctrine seam, pack and migration — a new one cannot land undocumented (bedrock itself only)|scripts/check_book_coverage.sh"
   "RESUME-POINTER|MEMORY.md is TRUE for this commit: latest_commit names it when the change is governed, the active tree exists, the frontier leaf exists and is open, next_action is set — a fresh agent in any harness resumes from the repository alone|scripts/check_resume_pointer.sh"
 )
-# Optional subsystems: registered when present. ⛔ "present" is the file, not its mode — every
-# check is run through bash, so a lost executable bit (core.fileMode=false, a zip, an editor)
-# cannot silently drop a check (BK-14).
-[ -f "knowledge-map/scripts/check_knowledge_map.sh" ] && \
-  DOCTRINES+=("KNOWLEDGE-MAP|the derived Knowledge Map is in sync with its sources|knowledge-map/scripts/check_knowledge_map.sh")
 if [ -f "scripts/check_doctrines.project.sh" ]; then
   DOCTRINES+=("PROJECT-SPECIFIC|this project's own doctrine checks|scripts/check_doctrines.project.sh")
 else

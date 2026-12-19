@@ -16,8 +16,8 @@
 #          status, NUL-delimited, with both sides of a rename.
 #   BK-06  configuration came from the worktree, so a commit could loosen the gate judging it. Here
 #          gate-defining configuration is read from BEFORE (`spine_config`, `spine_config_file`).
-#   NT-07  scratch files were written under `target/` inside the worktree. Here `spine_tmp` is a
-#          temporary directory outside it, removed on exit.
+#   NT-07  scratch files under build output can be erased by unrelated builds. Here `spine_tmp`
+#          creates a unique repository-local directory removed on exit.
 #
 # THE EXIT CONTRACT (every check, the driver reports it):   0 = the doctrine holds
 #                                                            1 = a breach
@@ -41,17 +41,18 @@ spine_ok()     { printf '%s: %s\n' "$SPINE_ID" "$*"; }
 # git, checked: a failing git command is a refusal, not an empty result.
 spine_git() {
   local out
-  if ! out="$(git "$@" 2>"${SPINE_TMP:-/tmp}/.spine_git_err.$$")"; then
-    local err; err="$(head -1 "${SPINE_TMP:-/tmp}/.spine_git_err.$$" 2>/dev/null)"; rm -f "${SPINE_TMP:-/tmp}/.spine_git_err.$$"
+  if ! out="$(git "$@" 2>"$SPINE_TMP/.spine_git_err.$$")"; then
+    local err; err="$(head -1 "$SPINE_TMP/.spine_git_err.$$" 2>/dev/null)"; rm -f "$SPINE_TMP/.spine_git_err.$$"
     spine_refuse "git $1 failed: ${err:-no message}"
   fi
-  rm -f "${SPINE_TMP:-/tmp}/.spine_git_err.$$"
+  rm -f "$SPINE_TMP/.spine_git_err.$$"
   printf '%s' "$out"
 }
 
-spine_tmp() { # a scratch directory OUTSIDE the worktree, removed on exit
+spine_tmp() { # ignored same-volume scratch, removed on exit
   if [ -z "${SPINE_TMP:-}" ]; then
-    SPINE_TMP="$(mktemp -d 2>/dev/null)" || spine_refuse "mktemp failed"
+    mkdir -p "$ROOT/generated/tmp" || spine_refuse "cannot create generated/tmp"
+    SPINE_TMP="$(mktemp -d "$ROOT/generated/tmp/spine.XXXXXXXX")" || spine_refuse "mktemp failed"
     trap 'rm -rf "$SPINE_TMP"' EXIT
   fi
   printf '%s' "$SPINE_TMP"
@@ -59,10 +60,10 @@ spine_tmp() { # a scratch directory OUTSIDE the worktree, removed on exit
 
 spine_init() { # $1 = CHECK-ID
   SPINE_ID="${1:-$SPINE_ID}"
-  spine_tmp >/dev/null
   ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || spine_refuse "not inside a git worktree, or git failed (${GIT_DIR:+GIT_DIR=$GIT_DIR})"
   [ -n "$ROOT" ] || spine_refuse "git rev-parse returned no root"
   cd "$ROOT" || spine_refuse "cannot cd to $ROOT"
+  spine_tmp >/dev/null
   # BEFORE
   if [ -n "${SPINE_BEFORE:-}" ]; then
     SPINE_BEFORE_SHA="$(git rev-parse --verify -q "${SPINE_BEFORE}^{commit}" 2>/dev/null)" \

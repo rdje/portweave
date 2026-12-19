@@ -31,11 +31,9 @@
 AGENTS.md                                                           spine       0.1.0
 CHANGELOG.md                                                        project     0.1.0
 COMMIT.md                                                           spine       0.1.0
-Cargo.lock                                                          spine       0.1.0
 DEV_NOTES.md                                                        project     0.1.0
 DOCTRINE_ENFORCEMENT.md                                             spine       0.1.0
 DOCTRINE_VERSION                                                    spine       0.1.0
-KNOWLEDGE_MAP.md                                                    project     0.1.0
 LICENSE                                                             spine       0.11.0
 LIVE_STATUS.md                                                      project     0.1.0
 MAINTAINING.md                                                      maintainer  0.1.0
@@ -65,7 +63,6 @@ docs/tasks/REVIEW-2026-09.md                                        maintainer  
 docs/tasks/TEMPLATE.md                                              project     0.1.0
 docs/tasks/artifacts/task_acceptance/run_task_acceptance_probes.sh  spine       0.1.0
 docs/tasks/artifacts/waiver_routing/run_waiver_routing_probes.sh    spine       0.1.0
-knowledge-map/scripts/check_knowledge_map.sh                        spine       0.1.0
 knowledge-map/scripts/gen_knowledge_map.sh                          spine       0.1.0
 knowledge-map/subsystems.md                                         project     0.1.0
 migrations/                                                         spine       0.17.0

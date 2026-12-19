@@ -334,7 +334,6 @@ if [ -f MEMORY.md ]; then
   echo "  edited         MEMORY.md (latest_commit → $wu)"
 fi
 git add -A || die "git add failed"
-[ -f knowledge-map/scripts/gen_knowledge_map.sh ] && { bash knowledge-map/scripts/gen_knowledge_map.sh > KNOWLEDGE_MAP.md && git add KNOWLEDGE_MAP.md; }
 # a pointer that still fails structurally (no existing tree named, a placeholder, an old shape) cannot pass
 # the gate: repair active_work_unit first; if that is not enough, rewrite the whole current-state block and
 # keep the previous one beside the tree (never lost).

@@ -1,14 +1,19 @@
 # Commit workflow scratch (must stay untracked — see COMMIT.md)
 git_message_brief.txt
 
-# Generated artifacts are regenerated locally, never tracked (see COMMIT.md)
-/generated
+# Generated artifacts are regenerated locally, never tracked (see docs/ARTIFACT_POLICY.md)
+/generated/
+/KNOWLEDGE_MAP.md
+/Cargo.lock
 
 # What the scaffold updater parks beside your files (review, take what you want, delete)
 .bedrock-incoming/
 
-# Logs & OS cruft
+# Logs, conventional binary outputs, and OS metadata
 *.log
+*.bin
+*.pack
+*.idx
 .DS_Store
 
 # Common build-output directories (a language pack ignores its own; these are conventional across ecosystems)
@@ -18,3 +23,5 @@ git_message_brief.txt
 
 # the built user guide (mdbook build docs/book)
 /docs/book/book
+
+**/*.rs.bk

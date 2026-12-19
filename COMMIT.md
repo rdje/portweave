@@ -44,8 +44,7 @@ Pure documentation edits (Markdown, text, licence files, images, or paths declar
   when a user-facing surface it already covers changes.
 - `git_message_brief.txt` — MUST stay untracked; used with `git commit -F`; cleared to 0
   bytes after commit.
-- Generated artifacts (`generated/`, `target/`) — NOT tracked; regenerate locally, never
-  `git add` them.
+- [Generated artifacts](docs/ARTIFACT_POLICY.md) — regenerate outputs on the repository volume.
 - Markdown path policy — repo-internal references are repo-root-relative, never
   checkout-specific absolute paths (the DOCPATH doctrine gate enforces this).
 
@@ -61,7 +60,7 @@ Pure documentation edits (Markdown, text, licence files, images, or paths declar
    commit's row and evidence — `docs/decisions/`, the docs surface as applicable). Treat
    markdown sync as systematic, not optional.
 4. Write a concise message to `git_message_brief.txt`.
-5. Stage only the intended tracked files (`git add <files>`).
+5. Stage only the intended files (`git add <files>`). Review `git diff --cached` before committing.
 6. Commit: `git commit -F git_message_brief.txt` (the pre-commit hook runs the doctrine
    enforcer on the index; the commit-msg hook runs it again with the message and binds the
    change to the leaf the subject names).
@@ -103,6 +102,7 @@ scripts/run check
 
 # 3) stage intended files only
 git add <tracked-file-1> <tracked-file-2> ...
+git diff --cached
 
 # 4) commit  (hooks run the doctrine enforcer)
 git commit -F git_message_brief.txt
