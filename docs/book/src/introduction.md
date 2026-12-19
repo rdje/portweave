@@ -1,13 +1,16 @@
-# Introduction
+# PORTWEAVE
 
-This is the project's public documentation surface (an [mdBook](https://rust-lang.github.io/mdBook/)).
-It is intended to become the comprehensive outward description of what this project does and
-why.
+PORTWEAVE is a planned Rust SDK for connecting applications to AI hosts through MCP. An application will register typed handlers once. The SDK will connect those handlers to a host and apply the same validation, permission checks, and outcome rules across supported routes.
 
-Keep it in lockstep with the code: whenever a slice changes a user-facing command, workflow,
-or behavior the book already covers, update the relevant chapter in the SAME commit
-(`COMMIT.md`). Curate it — don't dump raw notes here — but don't under-document important
-behavior in the name of curation.
+The first milestone is native local tools. It will verify one available host with an exact MCP revision, transport, and auth configuration. The first native example will read and annotate synthetic reports, with read access available by default and writes requiring an explicit grant.
 
-> Replace this page and grow `SUMMARY.md` as the project takes shape. Build locally with
-> `make book` (requires `mdbook`).
+## Current state
+
+The repository contains a Rust scaffold and the roadmap. The SDK, host profiles, and tool examples are planned.
+
+```sh
+./scripts/run check
+./scripts/run docs
+```
+
+The second command requires mdBook. Open `docs/book/book/index.html` to read the built book.

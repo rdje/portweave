@@ -51,5 +51,10 @@ may own several commits; a `done` leaf owns none — a follow-up is a child leaf
 
 | Tree | Status | Frontier (next leaf) | Owner |
 | --- | --- | --- | --- |
-| [`BOOTSTRAP`](tasks/BOOTSTRAP.md) | `done` | `.1` — bootstrapped from bedrock; seed your first real tree from `ROADMAP.md` | repo-local |
-| [`SETUP`](tasks/SETUP.md) | `pending` | `.1` — adopt the PORTWEAVE roadmap | implementation session |
+| [`BOOTSTRAP`](tasks/BOOTSTRAP.md) | `done` | `.1` — bootstrapped from bedrock | repo-local |
+| [`SETUP`](tasks/SETUP.md) | `active` | `.2` — policy adoption and initial cleanup | implementation session |
+| [`CORE`](tasks/CORE.md) | `pending` | `.1` — WP-00 fit and reachability probe | implementation session |
+| [`INTERACTION`](tasks/INTERACTION.md) | `pending` | `.1` — portable view contract; `.6` — canonical jobs after WP-01 | implementation session |
+| [`EVENTS`](tasks/EVENTS.md) | `pending` | `.1` — event envelope and in-memory store after WP-01 | implementation session |
+| [`HOSTS`](tasks/HOSTS.md) | `pending` | `.1` — initial OpenAI host packaging; `.4` — Kimi setup | implementation session |
+| [`RELEASE`](tasks/RELEASE.md) | `pending` | `.1` — reference apps; `.5` — deferred full feature verification | implementation session |

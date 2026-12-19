@@ -6,8 +6,8 @@
 
 ## Current state (OVERWRITE this block each update — do not append)
 
-- next_action: Adopt the PORTWEAVE roadmap and register its work packages.
-- active_work_unit: `SETUP` → `SETUP.1`
-- latest_commit: `PORTWEAVE-BOOTSTRAP-0001`
+- next_action: Adopt the requested reference policies and record the initial artifact cleanup, then start the WP-00 probe.
+- active_work_unit: `SETUP` → `SETUP.2`
+- latest_commit: `PORTWEAVE-SETUP-0001` (latest governed: `PORTWEAVE-BOOTSTRAP-0001`)
 - in_flight_uncommitted: none.
 - blockers: none.

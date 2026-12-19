@@ -3,18 +3,42 @@
 ## Metadata
 
 - Tree ID: `SETUP`
-- Status: `pending`
-- Roadmap lane: proposed product baseline
+- Status: `active`
+- Roadmap lane: proposed v1.2 baseline and development prerequisites
 - Owner: PORTWEAVE implementation session
 
 ## Task Tree
 
 - ID: `SETUP.1`
+  Status: `done`
+  Goal: Preserve the supplied roadmap, assign all work packages to traceable leaves, and make the landing page and mdBook describe PORTWEAVE. Remove generated files from the index and replace the scaffold flow that automatically stages the Knowledge Map, so the baseline commit can comply with the artifact rule.
+
+  ### Acceptance Checklist
+
+  - [x] **REPRODUCE / ISSUE** — the startup checkout contained the product roadmap and a template-only book. The index included a derived map and the template Cargo resolution.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `git ls-files Cargo.lock KNOWLEDGE_MAP.md → 2 paths (rc=0)`. The pre-commit hook staged the derived map and the Rust pack inherited Cargo's generated file from the initial template tree.
+  - [x] **FIX** — retain the roadmap, map generator and Cargo declarations. Regenerate outputs locally, prevent the hook and CI from accepting forced additions, and log the remaining publication check.
+  - [x] **ADDRESSED (verified)** — `Roadmap package coverage: 25/25 (rc=0)`; `scripts/run docs → HTML book written (rc=0)`; `SPINE_AFTER=HEAD scripts/run map → BOOTSTRAP.md (rc=0)`.
+  - [x] **NO REGRESSION** — `artifact guard probe: clean index passed, forced addition refused, removal passed (rc=0)`; `scripts/run check → 1 passed; 0 failed (rc=0)`. The guard probe inserted an existing object at an ignored path with a space using a private index.
+  - [x] **LOCKSTEP** — aligned the README, mdBook, live status, task index, changelog, developer notes, and resume pointer.
+
+- ID: `SETUP.2`
   Status: `pending`
-  Goal: Adopt the supplied roadmap, assign work packages to leaves, and describe PORTWEAVE in the README and mdBook.
+  Goal: Adopt the requested claim verification policy, check the adopted README and live document size policies against their reference sources, and complete the initial safe artifact cleanup census.
+
+- ID: `SETUP.3`
+  Status: `pending`
+  Goal: Before publication, inspect outgoing history for generated blobs and reconcile the unpublished bootstrap. Coordinate any changes to already-published history explicitly.
 
 ## Current Frontier
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SETUP.1` | `pending` | Register the implementation roadmap. |
+| 1 | `SETUP.2` | `pending` | Adopt the requested policy sources and record initial cleanup. |
+| Before publication | `SETUP.3` | `pending` | Inspect outgoing Git objects before any push. |
+
+## Commit Log
+
+| Leaf | Commit subject or reference | Notes |
+| --- | --- | --- |
+| `SETUP.1` | `PORTWEAVE-SETUP-0001 (leaf SETUP.1): adopt the roadmap and keep generated output local` | 25 work packages, current docs and artifact enforcement. |
